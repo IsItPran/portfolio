@@ -1,0 +1,24 @@
+
+/* Basic page styling */
+
+body {
+    background-color: #171B23;
+    color: #E5E7EB;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 60px;
+}
+
+/* Main heading */
+
+h1 {
+    font-size: 48px;
+    font-weight: 600;
+}
+
+/* Paragraph */
+
+p {
+    color: #A9BCD0;
+    font-size: 18px;
+}
