@@ -1,18 +1,16 @@
 
-/* =================================
+/* =========================================
    1. GLOBAL SETTINGS
-================================= */
+========================================= */
 
 :root {
-    --background: #17191d;
+    --background: #08090a;
     --surface: #1e2127;
     --text-primary: #f1f1f1;
     --text-secondary: #9298a2;
     --border: #35383e;
-    --accent: #8bbf9f;
+    --accent: #70eda0;
 }
-
-/* Reset browser defaults */
 
 * {
     margin: 0;
@@ -20,43 +18,76 @@
     box-sizing: border-box;
 }
 
-/* =================================
+/* =========================================
    2. BODY & TYPOGRAPHY
-================================= */
+========================================= */
 
 body {
     background-color: var(--background);
     color: var(--text-primary);
-
     font-family: Arial, Helvetica, sans-serif;
     font-size: 15px;
     line-height: 1.7;
-
     -webkit-font-smoothing: antialiased;
 }
 
-/* =================================
+/* =========================================
    3. MAIN CONTAINER
-================================= */
+========================================= */
 
 .container {
-    max-width: 760px;
+    max-width: 1100px;
     width: 90%;
     margin: 0 auto;
     padding: 70px 0;
 }
 
-/* =================================
-   4. HEADER
-================================= */
+/* =========================================
+   4. HEADER & NAVIGATION
+========================================= */
 
 .header {
     padding-bottom: 35px;
     border-bottom: 1px solid var(--border);
 }
 
+.navigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin-bottom: 35px;
+}
+
+.navigation a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 13px;
+    transition: color 0.2s ease;
+}
+
+.navigation a:hover {
+    color: var(--accent);
+}
+
+/* =========================================
+   5. HERO SECTION
+========================================= */
+
+.hero-layout {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    min-height: 280px;
+}
+
+.intro {
+    flex: 1;
+    min-width: 0;
+}
+
 .intro h1 {
-    font-size: 30px;
+    font-size: clamp(25px, 3vw, 36px);
     font-weight: 600;
     letter-spacing: -1px;
 }
@@ -73,29 +104,27 @@ body {
     margin-top: 5px;
 }
 
-/* Navigation */
+/* Profile photograph */
 
-.navigation {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 22px;
-    margin-top: 25px;
+.profile-photo-wrapper {
+    flex-shrink: 0;
+    width: 220px;
+    height: 220px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 50%;
 }
 
-.navigation a {
-    color: var(--text-secondary);
-    text-decoration: none;
-    font-size: 13px;
-    transition: color 0.2s ease;
+.profile-photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
-.navigation a:hover {
-    color: var(--accent);
-}
-
-/* =================================
-   5. GENERAL SECTIONS
-================================= */
+/* =========================================
+   6. GENERAL SECTIONS
+========================================= */
 
 .section {
     padding: 35px 0;
@@ -114,9 +143,9 @@ body {
     font-size: 14px;
 }
 
-/* =================================
-   6. SOCIAL LINKS
-================================= */
+/* =========================================
+   7. SOCIAL LINKS
+========================================= */
 
 .social-links {
     display: flex;
@@ -137,9 +166,9 @@ body {
     text-decoration: underline;
 }
 
-/* =================================
-   7. EXPERIENCE & PROJECTS
-================================= */
+/* =========================================
+   8. EXPERIENCE & PROJECTS
+========================================= */
 
 .item {
     margin-bottom: 28px;
@@ -163,14 +192,13 @@ body {
     font-weight: 500;
 }
 
-.item-heading span {
+.item-heading span,
+.item .date {
     color: var(--text-secondary);
     font-size: 12px;
 }
 
 .item .date {
-    color: var(--text-secondary);
-    font-size: 12px;
     margin: 3px 0 10px;
 }
 
@@ -183,9 +211,9 @@ body {
     margin-top: 10px;
 }
 
-/* =================================
-   8. TECHNICAL SKILLS
-================================= */
+/* =========================================
+   9. TECHNICAL SKILLS
+========================================= */
 
 .skill-group {
     margin-bottom: 20px;
@@ -201,9 +229,9 @@ body {
     margin-bottom: 4px;
 }
 
-/* =================================
-   9. FOOTER
-================================= */
+/* =========================================
+   10. FOOTER
+========================================= */
 
 .footer {
     padding-top: 30px;
@@ -215,27 +243,40 @@ body {
     font-size: 12px;
 }
 
-/* =================================
-   10. RESPONSIVE DESIGN
-================================= */
+/* =========================================
+   11. RESPONSIVE DESIGN
+========================================= */
 
-@media (max-width: 600px) {
+@media (max-width: 700px) {
 
     .container {
-        width: 88%;
-        padding: 45px 0;
-    }
-
-    .intro h1 {
-        font-size: 25px;
+        width: 90%;
+        padding: 40px 0;
     }
 
     .navigation {
         gap: 14px;
+        margin-bottom: 25px;
     }
 
     .navigation a {
         font-size: 12px;
+    }
+
+    .hero-layout {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        gap: 25px;
+        min-height: auto;
+    }
+
+    .profile-photo-wrapper {
+        width: 160px;
+        height: 160px;
+    }
+
+    .intro h1 {
+        font-size: 26px;
     }
 
     .section {
@@ -246,5 +287,4 @@ body {
         flex-direction: column;
         align-items: flex-start;
     }
-
 }
