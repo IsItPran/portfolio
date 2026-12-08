@@ -546,3 +546,11 @@ body {
         padding: 90px 7%;
     }
 }
+
+/* Image protection — discourage casual saving */
+img {
+    -webkit-user-drag: none;
+    -webkit-touch-callout: none;
+    user-select: none;
+    -webkit-user-select: none;
+}

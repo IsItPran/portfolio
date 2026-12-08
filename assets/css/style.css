@@ -1014,3 +1014,11 @@ body {
     color: var(--accent);
     border-color: var(--accent);
 }
+
+/* Image protection — discourage casual saving */
+img {
+    -webkit-user-drag: none;
+    -webkit-touch-callout: none;
+    user-select: none;
+    -webkit-user-select: none;
+}

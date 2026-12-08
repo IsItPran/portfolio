@@ -1,0 +1,74 @@
+
+name: Deploy Portfolio to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Prepare site and inject analytics token
+        env:
+          CF_ANALYTICS_TOKEN: ${{ secrets.CF_ANALYTICS_TOKEN }}
+        run: |
+          mkdir -p _site
+
+          rsync -av \
+            --exclude='.git' \
+            --exclude='.github' \
+            --exclude='_site' \
+            --exclude='README.md' \
+            ./ _site/
+
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+
+          token = os.environ.get("CF_ANALYTICS_TOKEN")
+          if not token:
+              raise SystemExit("Cloudflare analytics secret is missing.")
+
+          for filename in ("index.html", "about-me.html"):
+              path = Path("_site") / filename
+              content = path.read_text()
+
+              if "__CF_ANALYTICS_TOKEN__" not in content:
+                  raise SystemExit(
+                      f"Analytics placeholder missing from {filename}"
+                  )
+
+              path.write_text(
+                  content.replace("__CF_ANALYTICS_TOKEN__", token)
+              )
+
+          print("Analytics token injected successfully.")
+          PY
+
+      - name: Upload website
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
