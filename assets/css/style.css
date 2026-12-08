@@ -5,10 +5,10 @@
 
 :root {
     --background: #08090a;
-    --surface: #1e2127;
+    --surface: #404348;
     --text-primary: #f1f1f1;
-    --text-secondary: #9298a2;
-    --border: #35383e;
+    --text-secondary: #b5c0d6;
+    --border: #6b6d71;
     --accent: #70eda0;
 }
 
@@ -255,11 +255,36 @@ body {
     scroll-snap-stop: normal;
 }
 
-.section h2 {
-    font-size: 18px;
+
+/* =========================================
+   SECTION HEADING DESIGN
+========================================= */
+
+/* Section kicker is a small heading above the main section title */
+.section-kicker {
+    color: var(--accent) !important;
+    font-size: 14px !important;
     font-weight: 600;
-    margin-bottom: 18px;
-    letter-spacing: -0.3px;
+    letter-spacing: 0.2em;
+    margin-bottom: 12px;
+    margin-left: 4px;
+}
+
+.section h2 {
+    color: var(--text-primary);
+    font-size: clamp(30px, 4vw, 46px);
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    line-height: 1.2;
+    margin-bottom: 14px;
+}
+
+.section-subtitle {
+    max-width: 650px;
+    color: var(--text-secondary);
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 40px;
 }
 
 .section p {
@@ -312,17 +337,17 @@ body {
 
 .item h3 {
     color: var(--text-primary);
-    font-size: 15px;
+    font-size: 18px;
     font-weight: 500;
 }
 
 .item-heading span,
-.item .date {
+.item .workplace {
     color: var(--text-secondary);
-    font-size: 12px;
+    font-size: 14px;
 }
 
-.item .date {
+.item .workplace {
     margin: 3px 0 10px;
 }
 
@@ -333,6 +358,46 @@ body {
 .item > a {
     display: inline-block;
     margin-top: 10px;
+}
+/* =========================================
+   11.a. EXPERIENCE EFFECT & FLAGS
+========================================= */
+
+.experience-points {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-left: 20px;
+}
+
+.experience-point {
+    position: relative;
+    margin: 0;
+    color: #cbd5e1;
+    line-height: 1.7;
+}
+
+/* White bullet points */
+.experience-point::before {
+    content: "";
+    position: absolute;
+    left: -18px;
+    top: 10px;
+    width: 6px;
+    height: 6px;
+    background: #eff1f0;
+    border-radius: 50%;
+    box-shadow:
+        0 0 4px #dfe1e0,
+        0 0 8px rgba(105, 230, 166, 0.5);
+}
+
+.location-flag {
+    width: 18px;
+    height: 18px;
+    display: inline-block;
+    vertical-align: -3px;
+    margin-left: 4px;
 }
 
 /* =========================================
