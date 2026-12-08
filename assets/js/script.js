@@ -198,3 +198,50 @@ projectToggles.forEach(button => {
 
 });
 
+/* =======================
+    Typing Animation
+   ====================== */
+
+
+const typingText = document.getElementById("typing-text");
+
+const roles = [
+    "an Info Tech Engineer",
+    "a Cybersecurity Engineer",
+    "a DevSecOps Enthusiast",
+    "a Security Automation Enthusiast",
+    "a Linux Enthusiast",
+    "a Lifelong Learner"
+];
+
+let roleIndex = 0;
+let characterIndex = 0;
+let isDeleting = false;
+
+function typeEffect() {
+    const currentRole = roles[roleIndex];
+
+    if (isDeleting) {
+        characterIndex--;
+    } else {
+        characterIndex++;
+    }
+
+    typingText.textContent = currentRole.substring(0, characterIndex);
+
+    let typingSpeed = isDeleting ? 45 : 90;
+
+    if (!isDeleting && characterIndex === currentRole.length) {
+        typingSpeed = 1600;
+        isDeleting = true;
+    } else if (isDeleting && characterIndex === 0) {
+        isDeleting = false;
+        roleIndex = (roleIndex + 1) % roles.length;
+        typingSpeed = 400;
+    }
+
+    setTimeout(typeEffect, typingSpeed);
+}
+
+typeEffect();
+
