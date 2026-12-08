@@ -163,3 +163,38 @@ sections.forEach(section => {
 });
 
 
+/* =======================
+   Expandable Project Cards
+   ====================== */
+
+const projectToggles = document.querySelectorAll('.project-toggle');
+
+projectToggles.forEach(button => {
+
+    button.addEventListener('click', () => {
+
+        // Check current state
+        const isExpanded =
+            button.getAttribute('aria-expanded') === 'true';
+
+        // Toggle expanded state
+        button.setAttribute(
+            'aria-expanded',
+            String(!isExpanded)
+        );
+
+        // Find the associated details section
+        const detailsId = button.getAttribute('aria-controls');
+        const details = document.getElementById(detailsId);
+
+        // Show or hide project details
+        details.hidden = isExpanded;
+
+        // Update button text
+        button.querySelector('span:first-child').textContent =
+            isExpanded ? 'Explore project' : 'Hide details';
+
+    });
+
+});
+
