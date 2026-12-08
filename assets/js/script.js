@@ -17,3 +17,30 @@ document.querySelectorAll('.navigation a').forEach(link => {
         }
     });
 });
+
+// DUOLINGO STREAK AUTOMATION
+
+
+function updateDuolingoStreak() {
+
+    // September 5, 2026 = Day 1
+    const startDate = new Date(2026, 8, 5);
+
+    const today = new Date();
+
+    // Compare calendar dates, ignoring time
+    today.setHours(0, 0, 0, 0);
+
+    const daysPassed = Math.floor(
+        (today - startDate) / (1000 * 60 * 60 * 24)
+    );
+
+    const currentStreak = daysPassed + 1;
+
+    document.getElementById("duolingo-days").textContent =
+        currentStreak;
+}
+
+updateDuolingoStreak();
+
+
