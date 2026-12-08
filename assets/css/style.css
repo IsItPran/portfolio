@@ -86,12 +86,35 @@ body {
     pointer-events: none;
 }
 
+/* Hero entrance animation */
+@keyframes heroZoomOut {
+    from {
+        transform: scale(1.12);
+        opacity: 0;
+        filter: blur(4px);
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+        filter: blur(0);
+    }
+}
+
 .hero-content {
     width: 100%;
     max-width: 850px;
     display: flex;
     flex-direction: column;
     align-items: center;
+    animation: heroZoomOut 1.2s ease-out both;
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+    .hero-content {
+        animation: none;
+    }
 }
 
 /* =========================================
@@ -216,25 +239,50 @@ body {
     position: sticky;
     top: 0;
     z-index: 100;
+
     display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 26px;
-    padding: 16px 24px;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 14px 5%;
     background: rgba(8, 9, 10, 0.92);
     border-bottom: 1px solid var(--border);
+
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
 }
 
-.site-nav a {
+/* Pranav brand link */
+
+.site-nav .nav-brand {
+    color: var(--accent);
+    font-size: 20px;
+    font-weight: 700;
+    text-decoration: none;
+    letter-spacing: -0.5px;
+    transition: opacity 0.3s ease;
+}
+
+.site-nav .nav-brand:hover {
+    opacity: 0.8;
+}
+
+/* Navigation links */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+}
+
+.nav-links a {
     color: var(--text-secondary);
     text-decoration: none;
     font-size: 12px;
     transition: color 0.2s ease;
 }
 
-.site-nav a:hover {
+.nav-links a:hover {
     color: var(--accent);
 }
 
@@ -475,8 +523,7 @@ body {
 
     .site-nav {
         justify-content: flex-start;
-        flex-wrap: nowrap;
-        gap: 22px;
+        gap: 24px;
         overflow-x: auto;
         padding: 14px 5%;
         scrollbar-width: none;
@@ -486,7 +533,18 @@ body {
         display: none;
     }
 
-    .site-nav a {
+    .site-nav .nav-brand {
+        flex: 0 0 auto;
+        font-size: 18px;
+    }
+
+    .nav-links {
+        display: flex;
+        flex: 0 0 auto;
+        gap: 22px;
+    }
+
+    .nav-links a {
         flex: 0 0 auto;
         font-size: 12px;
     }
