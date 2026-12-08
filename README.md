@@ -26,7 +26,7 @@ The website is continuously evolving as I learn, experiment, and build new thing
 - **Expandable project cards** — Explore project descriptions without leaving the page.
 - **Copy-to-clipboard email** — Quickly copy my contact email.
 - **Back-to-top button** — A convenient way to return to the beginning.
-- **Personal About Me page** — A separate space for communities, interests, experiences, and photographs.
+- **Personal About Me page** — A separate space for my communities and interests.
 - **Scroll animations** — Subtle reveal effects as content enters the viewport.
 - **Cloudflare Web Analytics** — Privacy-focused website traffic insights.
 - **Automated deployment** — GitHub Actions handles deployment to GitHub Pages.
@@ -45,27 +45,31 @@ The website is continuously evolving as I learn, experiment, and build new thing
 
 No frameworks. No unnecessary dependencies. Just the fundamentals.
 
+
 ## 📁 Project Structure
 
 ```text
-portfolio/
+pranav-portfolio/
 │
-├── index.html
-├── about-me.html
+├── index.html                  # Main professional portfolio
+├── about-me.html               # Personal "Beyond the Keyboard" page
+├── README.md                   # Project documentation
+├── LICENSE                     # MIT licence (source code only)
 │
 ├── assets/
 │   └── css/
-│       ├── style.css
-│       └── about-me.css
+│       ├── style.css           # Main portfolio styling
+│       └── about-me.css        # Personal page styling
 │
 ├── js/
-│   ├── script.js
-│   └── about-me.js
+│   ├── script.js               # Main portfolio interactions
+│   └── about-me.js             # Personal page interactions
 │
 └── .github/
     └── workflows/
-        └── deploy.yml
+        └── deploy.yml          # Automated GitHub Pages deployment
 ```
+
 
 ## 💻 Run Locally
 
