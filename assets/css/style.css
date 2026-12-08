@@ -807,3 +807,48 @@ body {
     z-index: 9999;
     transition: width 0.1s ease-out;
 }
+/* =========================================
+   16. BACK TO TOP BUTTON
+========================================= */
+
+#back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+
+    width: 45px;
+    height: 45px;
+
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+
+    background: var(--surface);
+    color: var(--accent);
+
+    font-size: 24px;
+    cursor: pointer;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    z-index: 999;
+    transition: all 0.3s ease;
+}
+
+#back-to-top:hover {
+    background: var(--accent);
+    color: var(--background);
+    transform: translateY(-4px);
+}
+
+#back-to-top.visible {
+    display: flex;
+}
+
+@media (max-width: 600px) {
+    #back-to-top {
+        bottom: 20px;
+        right: 20px;
+    }
+}

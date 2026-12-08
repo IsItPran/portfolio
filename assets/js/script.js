@@ -18,7 +18,9 @@ document.querySelectorAll('.navigation a').forEach(link => {
     });
 });
 
-// DUOLINGO STREAK AUTOMATION
+/* =======================
+    Duolingo Streak Counter
+    ====================== */
 function updateDuolingoStreak() {
 
     // September 5, 2026 = Day 1
@@ -41,7 +43,9 @@ function updateDuolingoStreak() {
 
 updateDuolingoStreak();
 
-// Reading Progress Bar
+/* =======================
+    Reading Progress Bar
+    ====================== */
 const progressBar = document.getElementById("reading-progress");
 
 function updateReadingProgress() {
@@ -59,5 +63,28 @@ function updateReadingProgress() {
 
 window.addEventListener("scroll", updateReadingProgress);
 
+/* =======================
+    Back to Top Button 
+    ====================== */
+const backToTopButton = document.getElementById("back-to-top");
 
+// Show or hide the button depending on scroll position
+function toggleBackToTop() {
+    if (window.scrollY > 300) {
+        backToTopButton.classList.add("visible");
+    } else {
+        backToTopButton.classList.remove("visible");
+    }
+}
+
+// Scroll smoothly to the top when clicked
+backToTopButton.addEventListener("click", function () {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+});
+
+// Listen for scrolling
+window.addEventListener("scroll", toggleBackToTop);
 
