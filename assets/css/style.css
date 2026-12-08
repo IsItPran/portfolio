@@ -282,6 +282,13 @@ body {
     transition: color 0.2s ease;
 }
 
+
+/* Active navigation link */
+.nav-links a.active {
+    color: var(--accent);
+}
+
+
 .nav-links a:hover {
     color: var(--accent);
 }
@@ -851,4 +858,28 @@ body {
         bottom: 20px;
         right: 20px;
     }
+}
+
+/* =========================================
+   16. COPY EMAIL BUTTON
+========================================= */
+
+.copy-email-button {
+    display: inline-flex;
+    gap: 7px;
+
+    background: transparent;
+    border: none;
+
+    color: var(--accent);
+    font-family: inherit;
+    font-size: inherit;
+
+    cursor: pointer;
+    padding: 0;
+    transition: opacity 0.2s ease;
+}
+
+.copy-email-button:hover {
+    opacity: 0.7;
 }

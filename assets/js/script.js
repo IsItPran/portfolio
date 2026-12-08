@@ -5,7 +5,7 @@
 ========================================= */
 
 // Smooth scrolling for navigation links
-document.querySelectorAll('.navigation a').forEach(link => {
+document.querySelectorAll('.site-nav a[href^="#"]').forEach(link => {
     link.addEventListener('click', event => {
         const target = document.querySelector(link.getAttribute('href'));
 
@@ -87,4 +87,79 @@ backToTopButton.addEventListener("click", function () {
 
 // Listen for scrolling
 window.addEventListener("scroll", toggleBackToTop);
+
+/* =======================
+    Clipboard Copy Functionality
+    ====================== */
+
+const copyEmailButton = document.getElementById("copy-email");
+const copyEmailText = document.getElementById("copy-email-text");
+const copyEmailIcon = document.getElementById("copy-email-icon");
+
+async function copyEmail() {
+    try {
+        await navigator.clipboard.writeText("pranavithink@gmail.com");
+
+        copyEmailText.textContent = "Copied!";
+        copyEmailIcon.textContent = "✓";
+
+    } catch (error) {
+        copyEmailText.textContent = "Copy failed";
+        copyEmailIcon.textContent = "✕";
+
+        console.error("Unable to copy email:", error);
+    }
+}
+
+copyEmailButton.addEventListener("click", copyEmail);
+
+
+/* =======================
+   Active Navigation
+   ====================== */
+
+// Get all navigation links
+const navLinks = document.querySelectorAll('.nav-links a');
+
+// Get all sections linked to the navigation
+const sections = document.querySelectorAll(
+    '#about, #experience, #education, #skills, #projects, #contact'
+);
+
+// Observe sections as they enter the viewport
+const sectionObserver = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+            // Remove active state from all navigation links
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                link.removeAttribute('aria-current');
+            });
+
+            // Find the navigation link matching the current section
+            const activeLink = document.querySelector(
+                `.nav-links a[href="#${entry.target.id}"]`
+            );
+
+            // Highlight the matching link
+            if (activeLink) {
+                activeLink.classList.add('active');
+                activeLink.setAttribute('aria-current', 'location');
+            }
+        }
+
+    });
+
+}, {
+    rootMargin: '-30% 0px -60% 0px'
+});
+
+// Start observing each section
+sections.forEach(section => {
+    sectionObserver.observe(section);
+});
+
 
