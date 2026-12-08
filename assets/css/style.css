@@ -466,6 +466,74 @@ body {
     margin-bottom: 4px;
 }
 
+
+/* Skill list layout */
+
+.skill-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-top: 10px;
+}
+
+.skill-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 5px 0;
+    color: var(--text-secondary);
+    font-size: 14px;
+    transition: transform 0.2s ease,
+                color 0.2s ease;
+}
+
+.skill-row:hover {
+    transform: translateX(4px);
+    color: var(--text-primary);
+}
+
+/* Five-star rating */
+
+.skill-rating {
+    flex-shrink: 0;
+    font-size: 17px;
+    letter-spacing: 2px;
+    line-height: 1;
+    background: linear-gradient(
+        to right,
+        var(--accent) calc(var(--rating) * 20%),
+        #42484b calc(var(--rating) * 20%)
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    transition: filter 0.2s ease;
+}
+
+.skill-row:hover .skill-rating {
+    filter: drop-shadow(0 0 4px rgba(112, 237, 160, 0.35));
+}
+
+/* Mobile adjustments */
+
+@media (max-width: 700px) {
+    .skill-row {
+        font-size: 13px;
+        gap: 10px;
+    }
+
+    .skill-rating {
+        font-size: 15px;
+        letter-spacing: 1px;
+    }
+}
+
+#skills .skill-group h3 {
+    color: var(--accent);
+}
+
 /* =========================================
    13. FOOTER
 ========================================= */
