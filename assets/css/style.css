@@ -792,3 +792,18 @@ body {
         transition-duration: 0.01ms !important;
     }
 }
+
+/* =========================================
+   16. READING PROGRESS BAR
+========================================= */
+
+#reading-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 3px;
+    background: var(--accent);
+    z-index: 9999;
+    transition: width 0.1s ease-out;
+}
