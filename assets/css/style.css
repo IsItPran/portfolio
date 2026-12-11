@@ -584,7 +584,7 @@ body {
 
 .projects-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 24px;
     margin-top: 30px;
     align-items: start;
@@ -924,7 +924,7 @@ body {
     border: 1px solid var(--accent);
     border-radius: 50%;
 
-    background: var(--surface);
+    background: #08090a;
     color: var(--accent);
 
     font-size: 24px;
@@ -1029,3 +1029,91 @@ img {
     user-select: none;
     -webkit-user-select: none;
 }
+
+/* =========================
+   Vertical Tech Blog Tab
+========================= */
+
+.tech-blog-tab {
+    position: fixed;
+    left: -53px;
+    top: 50%;
+
+    width: 150px;
+    height: 44px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    transform: translateY(-50%) rotate(-90deg);
+    transform-origin: center;
+
+    background: transparent;
+    color: var(--accent);
+
+    border: 1px solid transparent;
+    border-radius: 6px;
+
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 12px;
+    font-weight: 600;
+
+    z-index: 1000;
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease;
+}
+/* Tab locks to the landing page */
+
+.tech-blog-tab {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.tech-blog-tab.is-hidden {
+    opacity: 0;
+    pointer-events: none;
+    transition: 
+        opacity 0.3s ease, 
+        pointer-events 0.3s ease;
+}
+
+/* Subtle animated text */
+
+.tech-blog-tab span {
+    animation: blogPulse 2.5s ease-in-out infinite;
+}
+
+@keyframes blogPulse {
+    0%, 100% {
+        opacity: 0.65;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+/* Hover interaction */
+
+.tech-blog-tab:hover {
+    background: var(--accent);
+    color: var(--background);
+    border-color: var(--accent);
+}
+
+.tech-blog-tab:hover span {
+    animation: none;
+    opacity: 1;
+}
+
+.tech-blog-tab i {
+    font-size: 11px;
+}
+

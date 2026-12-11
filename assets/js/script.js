@@ -256,3 +256,37 @@ document.addEventListener("contextmenu", function (event) {
         event.preventDefault();
     }
 });
+
+
+/* =========================
+   Tech Blog Tab Visibility
+========================= */
+
+document.addEventListener('DOMContentLoaded', () => {
+
+    const heroSection = document.querySelector('.hero');
+    const techBlogTab = document.querySelector('.tech-blog-tab');
+
+    if (!heroSection || !techBlogTab) {
+        console.error('Hero section or Tech Blog tab not found.');
+        return;
+    }
+
+    const heroObserver = new IntersectionObserver((entries) => {
+
+        entries.forEach(entry => {
+
+            techBlogTab.classList.toggle(
+                'is-hidden',
+                !entry.isIntersecting
+            );
+
+        });
+
+    }, {
+        threshold: 0.1
+    });
+
+    heroObserver.observe(heroSection);
+
+});
