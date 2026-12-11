@@ -122,7 +122,7 @@ body {
 }
 
 .personal-hero h1 {
-    font-size: clamp(4rem, 10vw, 9rem);
+    font-size: clamp(2rem, 10vw, 7rem);
     line-height: 0.95;
     letter-spacing: -0.075em;
     max-width: 950px;
