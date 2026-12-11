@@ -1084,6 +1084,13 @@ img {
         pointer-events 0.3s ease;
 }
 
+/* for mobile devices, hide the tab */
+@media (max-width: 768px) {
+    .tech-blog-tab {
+        display: none;
+    }
+}
+
 /* Subtle animated text */
 
 .tech-blog-tab span {
@@ -1115,5 +1122,23 @@ img {
 
 .tech-blog-tab i {
     font-size: 11px;
+}
+
+/* =========================
+   Mobile Scroll Adjustments
+========================= */
+
+@media (max-width: 768px) {
+
+    /* Disable scroll snapping on mobile */
+    html {
+        scroll-snap-type: none;
+    }
+
+    /* Hide the floating Tech Blog tab */
+    .tech-blog-tab {
+        display: none;
+    }
+
 }
 
