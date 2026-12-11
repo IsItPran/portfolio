@@ -20,7 +20,7 @@
 
 html {
     scroll-behavior: smooth;
-    /* scroll-snap-type: y proximity; Optional: Enable scroll snapping for sections */
+    scroll-snap-type: none; /* Optional: Enable scroll snapping for sections */
 }
 
 /* =========================================
@@ -44,7 +44,7 @@ body {
     max-width: 1100px;
     width: 90%;
     margin: 0 auto;
-    padding: 40px 0;
+    padding: 0;
 }
 
 /* =========================================
@@ -58,7 +58,7 @@ body {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 60px 24px 70px;
+    padding: 72px 20px 100px;
     text-align: center;
     overflow: hidden;
     border-bottom: 1px solid var(--border);
@@ -123,9 +123,9 @@ body {
 
 .profile-photo-wrapper {
     flex-shrink: 0;
-    width: 168px;
-    height: 168px;
-    margin-bottom: 10px;
+    width: 142px;
+    height: 142px;
+    margin-bottom: 26px;
     overflow: hidden;
     border: 2px solid rgba(112, 237, 160, 0.7);
     border-radius: 50%;
@@ -798,25 +798,25 @@ body {
 }
 
 /* =========================================
-   15. RESPONSIVE DESIGN
+   15. MOBILE RESPONSIVE DESIGN
 ========================================= */
 
 @media (max-width: 700px) {
 
     .container {
         width: 90%;
-        padding: 32px 0;
+        padding: 0;
     }
 
     .hero {
         min-height: 100svh;
-        padding: 72px 20px 100px;
+        padding: 40px 20px 85px;
     }
 
     .profile-photo-wrapper {
         width: 142px;
         height: 142px;
-        margin-bottom: 26px;
+        margin-bottom: 18px;
     }
 
     .hero h1 {
@@ -867,7 +867,10 @@ body {
     }
 
     .section {
-        padding: 28px 0;
+    min-height: auto;
+    padding: 48px 0;
+    justify-content: flex-start;
+    scroll-snap-align: none;
     }
 
     .item-heading {
