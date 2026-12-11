@@ -213,7 +213,10 @@ const roles = [
     "a DevSecOps Enthusiast",
     "a Security Automation Enthusiast",
     "a Linux Enthusiast",
-    "a Lifelong Learner"
+    "a Lifelong Learner",
+    "a Caffeine Addict",
+    "a Problem Solver",
+    "a Hardworking Procrastinator"
 ];
 
 let roleIndex = 0;
