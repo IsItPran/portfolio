@@ -20,7 +20,7 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-snap-type: y proximity; /* Optional: Enable scroll snapping for sections */
+    /* scroll-snap-type: y proximity; Optional: Enable scroll snapping for sections */
 }
 
 /* =========================================
@@ -1122,23 +1122,5 @@ img {
 
 .tech-blog-tab i {
     font-size: 11px;
-}
-
-/* =========================
-   Mobile Scroll Adjustments
-========================= */
-
-@media (max-width: 768px) {
-
-    /* Disable scroll snapping on mobile */
-    html {
-        scroll-snap-type: none;
-    }
-
-    /* Hide the floating Tech Blog tab */
-    .tech-blog-tab {
-        display: none;
-    }
-
 }
 
