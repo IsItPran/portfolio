@@ -165,7 +165,7 @@ sections.forEach(section => {
 
 /* =======================
    Expandable Project Cards
-   ====================== */
+======================= */
 
 const projectToggles = document.querySelectorAll('.project-toggle');
 
@@ -173,22 +173,24 @@ projectToggles.forEach(button => {
 
     button.addEventListener('click', () => {
 
+        // Find the card containing the clicked button
+        const projectCard = button.closest('.project-card');
+
+        // Find details inside that specific card
+        const details = projectCard.querySelector('.project-details');
+
         // Check current state
         const isExpanded =
             button.getAttribute('aria-expanded') === 'true';
 
-        // Toggle expanded state
+        // Toggle visibility
+        details.hidden = isExpanded;
+
+        // Update accessibility state
         button.setAttribute(
             'aria-expanded',
             String(!isExpanded)
         );
-
-        // Find the associated details section
-        const detailsId = button.getAttribute('aria-controls');
-        const details = document.getElementById(detailsId);
-
-        // Show or hide project details
-        details.hidden = isExpanded;
 
         // Update button text
         button.querySelector('span:first-child').textContent =

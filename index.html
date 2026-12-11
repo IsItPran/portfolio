@@ -740,6 +740,9 @@
 
         
         <!-- PROJECTS -->
+
+        <!-- To add more project cards, Copy the entire <article> element, make sure to change the IDs and content 
+            No changes needed anymore in the CSS or JavaScript parts. If needed refer to the Projects parts on both files.-->
         <section id="projects" class="section">
 
             <p class="section-kicker">05 / PROJECTS</p>
@@ -830,6 +833,107 @@
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label="View Cybersecurity Portfolio on GitHub">
+
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="28"
+                                height="28"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.35"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true">
+                                <path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 19 4.77 5.07 5.07 0 0 0 18.91 1S17.73.65 15 2.48a13.38 13.38 0 0 0-7 0C5.27.65 4.09 1 4.09 1A5.07 5.07 0 0 0 4 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 8 18.13V22"/>
+                            </svg>
+                        </a>
+                    </div>
+
+                </article>
+
+                <article class="project-card">
+
+                    <div class="project-card-top">
+                        <span>⌘</span>
+                        <span>↗</span>
+                    </div>
+
+                    <h3>DevSecOps Lab</h3>
+
+                    <p>
+                        An end-to-end DevSecOps implementation demonstrating 
+                        the integration of automated security practices throughout 
+                        the software development lifecycle.
+                    </p>
+
+                    <div class="project-tags">
+                        <span>Python</span>
+                        <span>Flask</span>
+                        <span>GitHub Actions</span>
+                        <span>Docker</span>
+                        <span>Semgrep</span>
+                        <span>Trivy</span>
+                        <span>OWASP ZAP</span>
+                        <span>Syft</span>
+                    </div>
+
+                    <!-- Expandable content button -->
+                    <button
+                        class="project-toggle"
+                        aria-expanded="false"
+                        aria-controls="devsecops-details">
+
+                        <span>Explore project</span>
+                        <span class="toggle-icon">↓</span>
+
+                    </button>
+
+                    <!-- Hidden project details -->
+                    <div
+                        class="project-details"
+                        id="devsecops-details"
+                        hidden>
+
+                        <div class="project-details-content">
+
+                            <h4>About the project</h4>
+
+                            <p>
+                                <b>Actively under development: </b> 
+                                I designed and developed a personal
+                                DevSecOps lab using various DevOps tools
+                                to simulate a live environment and 
+                                demonstrate the integration of 
+                                automated security practices throughout 
+                                the software development lifecycle.
+                            </p>
+
+                            <h4>What I learnt</h4>
+
+                            <p>
+                                Containerization, CI/CD pipelines, 
+                                static and dynamic application security testing, 
+                                vulnerability scanning, and secure coding practices.
+                            </p>
+
+                            <a
+                                href="https://github.com/IsItPran/devsecops-lab"
+                                target="_blank"
+                                rel="noopener noreferrer">
+                                View repository ↗
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    <div class="project-card-footer">
+                        <a
+                            href="https://github.com/IsItPran/devsecops-lab"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="View DevSecOps Lab on GitHub">
 
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"
